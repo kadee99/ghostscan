@@ -1,0 +1,173 @@
+{
+ "label_noise": {
+  "noisy_sources": 16,
+  "blocks_removed": 450,
+  "benign_blocks_before": 3560
+ },
+ "threshold": 0.36000000000000004,
+ "cv": {
+  "precision": 0.9312770562770563,
+  "recall": 0.9332971800433839,
+  "f1": 0.9322860238353196,
+  "fpr": 0.04083601286173633
+ },
+ "loto": {
+  "nmap": {
+   "recall": 0.986737400530504,
+   "fpr": 0.04793863854266539
+  },
+  "unicornscan": {
+   "recall": 0.9971509971509972,
+   "fpr": 0.020134228187919462
+  },
+  "hping": {
+   "recall": 1.0,
+   "fpr": 0.020134228187919462
+  },
+  "zmap": {
+   "recall": 0.0,
+   "fpr": 0.020134228187919462
+  },
+  "masscan": {
+   "recall": 0.32,
+   "fpr": 0.020134228187919462
+  }
+ },
+ "lab": {
+  "runs": {
+   "hping_syn": {
+    "blocks": 10,
+    "flagged": 6,
+    "first_alert_s": 0.0003440380096435547
+   },
+   "nmap_sF_delay0": {
+    "blocks": 5,
+    "flagged": 5,
+    "first_alert_s": 0.006327152252197266
+   },
+   "nmap_sF_delay1s": {
+    "blocks": 5,
+    "flagged": 4,
+    "first_alert_s": 40.58778095245361
+   },
+   "nmap_sF_delay200ms": {
+    "blocks": 5,
+    "flagged": 4,
+    "first_alert_s": 9.190426111221313
+   },
+   "nmap_sF_delay3s": {
+    "blocks": 5,
+    "flagged": 0,
+    "first_alert_s": null
+   },
+   "nmap_sN_delay0": {
+    "blocks": 5,
+    "flagged": 5,
+    "first_alert_s": 0.0036301612854003906
+   },
+   "nmap_sN_delay1s": {
+    "blocks": 5,
+    "flagged": 4,
+    "first_alert_s": 40.20482587814331
+   },
+   "nmap_sN_delay200ms": {
+    "blocks": 5,
+    "flagged": 4,
+    "first_alert_s": 9.1008780002594
+   },
+   "nmap_sN_delay3s": {
+    "blocks": 5,
+    "flagged": 0,
+    "first_alert_s": null
+   },
+   "nmap_sS_delay0": {
+    "blocks": 5,
+    "flagged": 5,
+    "first_alert_s": 0.0006759166717529297
+   },
+   "nmap_sS_delay1s": {
+    "blocks": 5,
+    "flagged": 5,
+    "first_alert_s": 16.09958505630493
+   },
+   "nmap_sS_delay200ms": {
+    "blocks": 5,
+    "flagged": 5,
+    "first_alert_s": 3.453409194946289
+   },
+   "nmap_sS_delay3s": {
+    "blocks": 5,
+    "flagged": 1,
+    "first_alert_s": 289.07226395606995
+   },
+   "nmap_sX_delay0": {
+    "blocks": 5,
+    "flagged": 5,
+    "first_alert_s": 0.01733088493347168
+   },
+   "nmap_sX_delay1s": {
+    "blocks": 5,
+    "flagged": 4,
+    "first_alert_s": 40.416743993759155
+   },
+   "nmap_sX_delay200ms": {
+    "blocks": 5,
+    "flagged": 4,
+    "first_alert_s": 9.204596996307373
+   },
+   "nmap_sX_delay3s": {
+    "blocks": 5,
+    "flagged": 0,
+    "first_alert_s": null
+   }
+  },
+  "benign_false_alarms": 0,
+  "benign_blocks": 53
+ },
+ "dilation": [
+  {
+   "slowdown": 1,
+   "Threshold-fast (15 ports / 10 s)|all17": 52.94117647058823,
+   "Threshold-slow (15 ports / 120 s)|all17": 100.0,
+   "GhostScan|all17": 82.3529411764706,
+   "Threshold-fast (15 ports / 10 s)|slow8": 0.0,
+   "Threshold-slow (15 ports / 120 s)|slow8": 100.0,
+   "GhostScan|slow8": 62.5,
+   "GhostScan_median_delay_s": 9.145652055740356
+  },
+  {
+   "slowdown": 5,
+   "Threshold-fast (15 ports / 10 s)|all17": 29.41176470588235,
+   "Threshold-slow (15 ports / 120 s)|all17": 76.47058823529412,
+   "GhostScan|all17": 82.3529411764706,
+   "Threshold-fast (15 ports / 10 s)|slow8": 0.0,
+   "Threshold-slow (15 ports / 120 s)|slow8": 50.0,
+   "GhostScan|slow8": 62.5,
+   "GhostScan_median_delay_s": 45.72826027870178
+  },
+  {
+   "slowdown": 20,
+   "Threshold-fast (15 ports / 10 s)|all17": 29.41176470588235,
+   "Threshold-slow (15 ports / 120 s)|all17": 52.94117647058823,
+   "GhostScan|all17": 82.3529411764706,
+   "Threshold-fast (15 ports / 10 s)|slow8": 0.0,
+   "Threshold-slow (15 ports / 120 s)|slow8": 0.0,
+   "GhostScan|slow8": 62.5,
+   "GhostScan_median_delay_s": 182.91304111480713
+  },
+  {
+   "slowdown": 100,
+   "Threshold-fast (15 ports / 10 s)|all17": 29.41176470588235,
+   "Threshold-slow (15 ports / 120 s)|all17": 29.41176470588235,
+   "GhostScan|all17": 82.3529411764706,
+   "Threshold-fast (15 ports / 10 s)|slow8": 0.0,
+   "Threshold-slow (15 ports / 120 s)|slow8": 0.0,
+   "GhostScan|slow8": 62.5,
+   "GhostScan_median_delay_s": 914.5652055740356
+  }
+ ],
+ "threshold_benign_alarm": {
+  "Threshold-fast (15 ports / 10 s)": false,
+  "Threshold-slow (15 ports / 120 s)": false
+ }
+}

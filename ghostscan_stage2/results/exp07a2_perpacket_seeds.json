@@ -1,0 +1,114 @@
+{
+ "RF": {
+  "pkt_recall_mean": 0.182,
+  "pkt_recall_range": [
+   0.029,
+   0.275
+  ],
+  "lab1_detected_per_seed": [
+   5,
+   1,
+   4,
+   3,
+   5
+  ],
+  "lab2_detected_per_seed": [
+   1,
+   0,
+   1,
+   1,
+   1
+  ],
+  "benign_block_false_alarms": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "DT": {
+  "pkt_recall_mean": 0.478,
+  "pkt_recall_range": [
+   0.0,
+   0.796
+  ],
+  "lab1_detected_per_seed": [
+   0,
+   15,
+   15,
+   0,
+   15
+  ],
+  "lab2_detected_per_seed": [
+   0,
+   3,
+   3,
+   0,
+   3
+  ],
+  "benign_block_false_alarms": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "GB": {
+  "pkt_recall_mean": 0.552,
+  "pkt_recall_range": [
+   0.286,
+   0.705
+  ],
+  "lab1_detected_per_seed": [
+   14,
+   9,
+   13,
+   7,
+   10
+  ],
+  "lab2_detected_per_seed": [
+   2,
+   2,
+   3,
+   0,
+   2
+  ],
+  "benign_block_false_alarms": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "SVM": {
+  "pkt_recall_mean": 0.24,
+  "pkt_recall_range": [
+   0.237,
+   0.245
+  ],
+  "lab1_detected_per_seed": [
+   5,
+   4,
+   4,
+   5,
+   4
+  ],
+  "lab2_detected_per_seed": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "benign_block_false_alarms": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ }
+}

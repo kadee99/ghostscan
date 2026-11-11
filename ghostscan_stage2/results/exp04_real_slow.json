@@ -1,0 +1,75 @@
+{
+ "slow_nmap_sF_20s": {
+  "scan_pkts": 35,
+  "distinct_ports": 30,
+  "duration_s": 681.6,
+  "blocks": 1,
+  "ghostscan_flagged": 0,
+  "ghostscan_first_alert_s": null,
+  "threshold_fast_alert": null,
+  "threshold_slow_alert": null,
+  "block_probs": [
+   0.02
+  ]
+ },
+ "slow_nmap_sN_20s": {
+  "scan_pkts": 35,
+  "distinct_ports": 30,
+  "duration_s": 681.7,
+  "blocks": 1,
+  "ghostscan_flagged": 0,
+  "ghostscan_first_alert_s": null,
+  "threshold_fast_alert": null,
+  "threshold_slow_alert": null,
+  "block_probs": [
+   0.02
+  ]
+ },
+ "slow_nmap_sS_20s": {
+  "scan_pkts": 34,
+  "distinct_ports": 30,
+  "duration_s": 620.6,
+  "blocks": 1,
+  "ghostscan_flagged": 1,
+  "ghostscan_first_alert_s": 340.31807684898376,
+  "threshold_fast_alert": null,
+  "threshold_slow_alert": null,
+  "block_probs": [
+   0.4
+  ]
+ },
+ "slow_nmap_sX_20s": {
+  "scan_pkts": 35,
+  "distinct_ports": 30,
+  "duration_s": 681.6,
+  "blocks": 1,
+  "ghostscan_flagged": 0,
+  "ghostscan_first_alert_s": null,
+  "threshold_fast_alert": null,
+  "threshold_slow_alert": null,
+  "block_probs": [
+   0.02
+  ]
+ },
+ "benign": {
+  "tcp_pkts": 1338,
+  "blocks": 66,
+  "false_alarms": 0,
+  "max_prob": 0.02,
+  "dports": [
+   22,
+   80
+  ],
+  "thr_fast_alarm": false,
+  "thr_slow_alarm": false
+ },
+ "perpacket_rf": {
+  "scan_recall": {
+   "slow_nmap_sF_20s": 0.0,
+   "slow_nmap_sN_20s": 0.0,
+   "slow_nmap_sS_20s": 0.0,
+   "slow_nmap_sX_20s": 0.0
+  },
+  "benign_false_alarm_rate": 0.0
+ }
+}

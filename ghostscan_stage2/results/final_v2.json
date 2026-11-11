@@ -1,0 +1,118 @@
+{
+ "threshold": 0.64,
+ "lab1": {
+  "hping_syn": {
+   "blocks": 10,
+   "flagged": 7,
+   "first_alert_s": 0.0003440380096435547
+  },
+  "nmap_sF_delay0": {
+   "blocks": 5,
+   "flagged": 5,
+   "first_alert_s": 0.006327152252197266
+  },
+  "nmap_sF_delay1s": {
+   "blocks": 5,
+   "flagged": 5,
+   "first_alert_s": 20.251476049423218
+  },
+  "nmap_sF_delay200ms": {
+   "blocks": 5,
+   "flagged": 5,
+   "first_alert_s": 4.999759197235107
+  },
+  "nmap_sF_delay3s": {
+   "blocks": 5,
+   "flagged": 5,
+   "first_alert_s": 58.53943395614624
+  },
+  "nmap_sN_delay0": {
+   "blocks": 5,
+   "flagged": 5,
+   "first_alert_s": 0.0036301612854003906
+  },
+  "nmap_sN_delay1s": {
+   "blocks": 5,
+   "flagged": 5,
+   "first_alert_s": 20.042047023773193
+  },
+  "nmap_sN_delay200ms": {
+   "blocks": 5,
+   "flagged": 5,
+   "first_alert_s": 5.021070957183838
+  },
+  "nmap_sN_delay3s": {
+   "blocks": 5,
+   "flagged": 5,
+   "first_alert_s": 58.340028047561646
+  },
+  "nmap_sS_delay0": {
+   "blocks": 5,
+   "flagged": 5,
+   "first_alert_s": 0.0006759166717529297
+  },
+  "nmap_sS_delay1s": {
+   "blocks": 5,
+   "flagged": 5,
+   "first_alert_s": 16.09958505630493
+  },
+  "nmap_sS_delay200ms": {
+   "blocks": 5,
+   "flagged": 5,
+   "first_alert_s": 3.453409194946289
+  },
+  "nmap_sS_delay3s": {
+   "blocks": 5,
+   "flagged": 5,
+   "first_alert_s": 48.27756190299988
+  },
+  "nmap_sX_delay0": {
+   "blocks": 5,
+   "flagged": 5,
+   "first_alert_s": 0.01733088493347168
+  },
+  "nmap_sX_delay1s": {
+   "blocks": 5,
+   "flagged": 5,
+   "first_alert_s": 20.136730909347534
+  },
+  "nmap_sX_delay200ms": {
+   "blocks": 5,
+   "flagged": 5,
+   "first_alert_s": 5.051222801208496
+  },
+  "nmap_sX_delay3s": {
+   "blocks": 5,
+   "flagged": 5,
+   "first_alert_s": 58.08286690711975
+  }
+ },
+ "lab2": {
+  "slow_nmap_sF_20s": {
+   "blocks": 1,
+   "flagged": 1,
+   "first_alert_s": 381.37208318710327
+  },
+  "slow_nmap_sN_20s": {
+   "blocks": 1,
+   "flagged": 1,
+   "first_alert_s": 381.4033269882202
+  },
+  "slow_nmap_sS_20s": {
+   "blocks": 1,
+   "flagged": 1,
+   "first_alert_s": 340.31807684898376
+  },
+  "slow_nmap_sX_20s": {
+   "blocks": 1,
+   "flagged": 1,
+   "first_alert_s": 381.357784986496
+  }
+ },
+ "benign_fa": {
+  "lab1": 0,
+  "lab1_blocks": 53,
+  "lab2": 0,
+  "lab2_blocks": 66
+ }
+}
