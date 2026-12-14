@@ -1,0 +1,107 @@
+# GhostScan: Machine Learning-Based Detection of Slow and Stealthy Port Scans
+
+**Kareem Azzam — NUST SEECS, EE-353 Computer Networks, BESE-16B, CMS 534345**
+
+Working conference-paper draft, 14 December 2026. Not submission-ready. Existing Stage 2 measurements and new offline audit results are distinguished throughout; no pending result is imputed.
+
+## Abstract
+
+Packet-header classifiers can report high random-split accuracy without generalizing to unfamiliar scanning tools. Rate-based detection also depends on how quickly observations accumulate. GhostScan investigates a behavior-based alternative that aggregates consecutive TCP packets by source and classifies blocks using destination-port diversity, normalized port entropy, payload fraction and a strict probe-like flag fraction. The Stage 2 study compared four per-packet classifiers, two simplified threshold rules and five block classifiers. Archived development results show that block Random Forest achieved grouped calibration F1 of 0.943 and mean held-out-tool block recall of 0.798, versus 0.080 for the per-packet Random Forest; those estimates remain preliminary because the held-out evaluation reused a globally selected threshold. The archived v2 detector identified 17/17 first-round scan captures and 4/4 slow-scan captures without flagging any of 119 benign blocks. These captures informed the method's development and are not independent validation. A new four-capture laboratory subset has been integrity-verified and contains 50 complete labeled feature blocks. Both historical simplified threshold baselines identified both ordinary scan captures without flagging either benign capture. Trained-model evaluation on the new subset is pending. The study therefore supports a promising development-stage hypothesis, not a claim of universal scan detection.
+
+## I. Introduction
+
+Network intrusion detection systems must distinguish suspicious reconnaissance from legitimate traffic. The revised proposal identifies two limitations of existing approaches: fixed rate rules can miss activity spread across longer time intervals, and packet-level supervised classifiers may depend on tool-specific header characteristics. The research question is whether a classifier using aggregate source behavior offers improved generalization over these alternatives.
+
+The project contributions are a source-block feature representation, a controlled comparison with existing packet-level and simplified rate-based baselines, a small labeled laboratory dataset, and a more rigorous source-disjoint evaluation workflow. The emphasis is measurement and reproducibility rather than claims of operational readiness.
+
+## II. Related work
+
+Pittman's reproduction of Random Forest port-scan studies [1] provides the primary ML reference and uses the Bertoli et al. dataset [2]. The revised proposal also discusses Belalis et al. [3] on dependence on packet-header characteristics, and Wu et al. [4] on covert scan detection. The project builds on these studies through comparative evaluation on a small controlled laboratory dataset. Snort, Suricata, Zeek, PSAD and TRW were named in the original proposal; actual tool-specific benchmark runs are not yet evidenced. The two implemented threshold rules must not be described as executions of those tools.
+
+## III. Method
+
+### A. Representation
+
+GhostScan partitions ordered TCP observations associated with a source into non-overlapping blocks of 20 packets. Its v2 feature vector contains the fraction of distinct destination ports, entropy of the destination-port distribution normalized by log2(20), fraction of packets with payload, and fraction matching the historical strict probe flag definition. The features do not directly incorporate timestamps. This does not establish invariance to every change in network conditions, and a block must accumulate before the detector can issue an alert.
+
+### B. Model and evaluation
+
+The development implementation evaluates Random Forest, Decision Tree, gradient boosting, SVM and stacking on the four features. Its archived Random Forest configurations use 300 trees, maximum depth eight, balanced class weights and seed 42. The Stage 2 threshold criterion seeks at most 5% benign block false positives on grouped out-of-fold predictions. A training-only retransmission augmentation is included in v2.
+
+The revised evaluation uses outer source-disjoint partitions and inner grouped threshold selection. Augmented examples must originate from the training partition. The leave-one-tool-out test calibrates the threshold without the excluded tool. A fixed final model is trained and calibrated using development data only, before opening the independent capture archive. The new workflow retains all labeled benign development sources by default rather than removing sources according to behavioral characteristics; this is a deliberate methodological change, not an exact reproduction of the filtered Stage 2 data. A sensitivity comparison with the historical cleaning policy remains pending.
+
+## IV. Experimental setup
+
+The Stage 2 environment comprised Kali and Ubuntu Server on an isolated VirtualBox host-only network. Ubuntu provided Apache, SSH and FTP. The first two rounds contained 21 positive scan captures and two benign captures. The milestone report describes the upstream development dataset and its five tool families.
+
+The new December 14 laboratory subset used Kali 192.168.56.102 and Ubuntu 192.168.56.104. The capture inventory and checksum manifest were verified offline. All four recordings reported zero kernel packet drops. The two benign recordings cover web requests, ICMP, SSH, SCP, a failed anonymous FTP login and successful SFTP transfers. The two positive recordings contain ordinary TCP connect scans. The dataset is small and uses one source and one target; it does not establish coverage of the other proposed scan variations.
+
+| Capture | Label | Total packets | Eligible TCP packets | Complete blocks |
+|---|---|---:|---:|---:|
+| Mixed traffic | Benign | 1233 | 661 | 33 |
+| File transfer | Benign | 122 | 58 | 2 |
+| Standard scan | Scan | 211 | 106 | 5 |
+| Second standard scan | Scan | 410 | 206 | 10 |
+| Total | | 1976 | 1031 | 50 |
+
+Eligible TCP refers to packets matching the labeled source-to-target IPv4/TCP stream. There are 31 unused incomplete tail packets. Capture-level and block-level metrics have different denominators.
+
+## V. Results
+
+### A. Archived development results (preliminary)
+
+| Method | Validation statistic | Mean held-out-tool recall | Round 1 detected | Round 2 detected |
+|---|---|---:|---:|---:|
+| Per-packet RF | Random-split accuracy 99.99% | .080 | 1–5/17 | 0–1/4 |
+| Per-packet DT | Random-split accuracy 99.92% | .401 | 0–15/17 | 0–3/4 |
+| Per-packet GB | Random-split accuracy 99.98% | .207 | 7–14/17 | 0–3/4 |
+| Per-packet SVM | Random-split accuracy 98.46% | .188 | 4–5/17 | 0/4 |
+| Block RF | Grouped calibration F1 .943 | .798 | 17/17 | 4/4 |
+| Block DT | Grouped calibration F1 .830 | .660 | 17/17 | 4/4 |
+| Block GB | Grouped calibration F1 .941 | .604 | 17/17 | 4/4 |
+| Block SVM | Grouped calibration F1 .912 | .524 | 17/17 | 4/4 |
+| Block stacking | Grouped calibration F1 .929 | .602 | 17/17 | 4/4 |
+
+Sources: Stage 2 milestone report, exp07a_perpacket_ml.json, exp07a2_perpacket_seeds.json and exp07b_block_ml_merged.json. The per-packet lab ranges are from five training samples; the block-level held-out recall and per-packet held-out recall measure different classification units. Random-split accuracy is not comparable directly to grouped calibration F1. The block SVM exceeded the intended 5% calibration FPR cap.
+
+The archived exp05/exp06 v2 Random Forest at threshold .64 reports 17/17 and 4/4 detection, zero false alerts on 119 benign blocks and slow-capture first-alert delays of 340–381 seconds. The separate exp07b Random Forest used threshold .73; the latency results must not be attributed to that configuration. The historical models missed held-out zmap single-port traffic.
+
+### B. Newly verified subset
+
+| Method | Positive captures detected | Benign captures flagged |
+|---|---:|---:|
+| Simplified threshold-fast | 2/2 | 0/2 |
+| Simplified threshold-slow | 2/2 | 0/2 |
+| Frozen Stage 3 Random Forest | Pending | Pending |
+
+The baseline measurements are reproduced by tools/round3_audit.py. The new subset does not discriminate between the two rate rules and does not establish GhostScan's superiority. A four-capture sample is insufficient to support broad performance estimates.
+
+### C. Pending independent results
+
+Replace this subsection only after executing the pinned training-data pipeline: report outer-fold precision, recall, F1, FPR and ROC-AUC; held-out-tool recall and FPR per tool; final model threshold; and the independent capture-level and block-level results. Clearly identify incomplete/unscorable streams. Preserve all original metrics for comparison. No value is assumed in advance.
+
+## VI. Limitations
+
+Rounds 1 and 2 influenced v2's design; the old threshold-selection and stacking procedures have methodological limitations. Historical benign-source filtering may change the evaluated population. A 20-packet block introduces observation delay and cannot characterize sources that never produce a complete block. The tested network has limited benign diversity, and the independent subset currently contains only standard scans. Results do not establish detection of distributed traffic or attribution of spoofed sources. Additional actual IDS comparisons, broader independent data and uncertainty estimates are required before generalizing to operational networks.
+
+## VII. Conclusion
+
+The preliminary experiments motivate investigation of source-block behavior as a complement to packet-level and rate-based detection. The work has produced a documented feature pipeline, archived comparative results, verified laboratory captures and an improved evaluation protocol. A defensible final comparison requires completing the independent trained-model run and reporting the remaining limitations rather than claiming perfect detection.
+
+## References (from the supplied proposal; bibliographic verification pending)
+
+[1] J. M. Pittman, “Reproducing random forest efficacy in detecting port scanning,” arXiv:2302.09317, 2023.
+
+[2] G. D. C. Bertoli et al., “An end-to-end framework for machine learning-based network intrusion detection system,” IEEE Access, vol. 9, pp. 106790–106805, 2021.
+
+[3] I. Belalis, G. Spathoulas and I. Anagnostopoulos, “Evading detection during network reconnaissance,” Proc. ICISSP, 2023, pp. 528–534.
+
+[4] H. Wu et al., “PD-CPS: A practical scheme for detecting covert port scans in high-speed networks,” Computer Networks, vol. 231, art. 109825, 2023.
+
+## Submission checklist (remove from final paper)
+
+- Run the pinned training-data pipeline and review outputs.
+- Reconcile historical operating points and benign exclusions.
+- Complete or explicitly disclose missing evaluation variants and named IDS comparisons.
+- Verify references and instructor formatting requirements; generate final figures.
+- Keep packet captures private until a release/privacy review is complete.
