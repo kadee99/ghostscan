@@ -28,7 +28,7 @@ GhostScan partitions ordered TCP observations associated with a source into non-
 
 The development implementation evaluates Random Forest, Decision Tree, gradient boosting, SVM and stacking on the four features. Its archived Random Forest configurations use 300 trees, maximum depth eight, balanced class weights and seed 42. The Stage 2 threshold criterion seeks at most 5% benign block false positives on grouped out-of-fold predictions. A training-only retransmission augmentation is included in v2.
 
-The revised evaluation uses outer source-disjoint partitions and inner grouped threshold selection. Augmented examples must originate from the training partition. The leave-one-tool-out test calibrates the threshold without the excluded tool. A fixed final model is trained and calibrated using development data only, before opening the independent capture archive. The new workflow retains all labeled benign development sources by default rather than removing sources according to behavioral characteristics; this is a deliberate methodological change, not an exact reproduction of the filtered Stage 2 data. A sensitivity comparison with the historical cleaning policy remains pending.
+The revised evaluation uses outer source-disjoint partitions and inner grouped threshold selection. Augmented examples must originate from the training partition. The leave-one-tool-out test calibrates the threshold without the excluded tool. A fixed final model is trained and calibrated using development data only, before opening the independent capture archive. The new workflow retains all labeled benign development sources by default rather than removing sources according to behavioral characteristics; this is a deliberate methodological change, not an exact reproduction of the filtered Stage 2 data. A matched-fold sensitivity comparison with historical exclusions applied only to training fits is reported in Section V-D.
 
 ## IV. Experimental setup
 
@@ -92,9 +92,15 @@ Five-fold outer / four-fold inner grouped evaluation produced pooled TP=251, TN=
 
 Mean held-out-tool recall is 0.20. The revised detector does not establish reliable generalization across tools. The final 300-tree model, using threshold 0.80 selected only on development data, classified all four independent captures correctly (TP=2, TN=2, FP=0, FN=0). At block level, it flagged 2 of 15 scan-associated blocks and 0 of 35 benign blocks; scan-associated blocks may also contain ordinary packets, so block labels are capture-derived rather than independently annotated. The four-capture result is not evidence of superiority to either threshold baseline. No model or threshold changes were made based on the Round 3 outcomes. Exact fold results and dataset hashes are stored in results/stage3_verified_model.json.
 
+### D. Cleaning-policy sensitivity and uncertainty
+
+A matched five-outer/four-inner-fold study kept the unfiltered calibration and test populations fixed and varied only whether the 16 historically excluded benign sources (450 of 3560 benign blocks) were included in training fits. All five unfiltered folds reproduced the revised results. In all five filtered-training folds no threshold on the fixed 0.05–0.95 grid satisfied the inner 5% FPR cap, triggering the explicit above-one no-alert fallback. The pooled filtered confusion counts were TP=0, TN=3560, FP=0, FN=1844 (F1 and recall zero). Mean outer ROC-AUC was 0.9142 versus 0.9070 unfiltered, indicating that the failure concerns the selected operating point, not necessarily ranking. This controlled comparison does not reproduce the historical filtered evaluation population or isolate every difference between Stage 2 and Stage 3. Two of five unfiltered outer folds exceeded the 5% FPR target despite feasible inner calibration.
+
+For the independent four-capture subset, two-sided 95% Wilson intervals are 0.342–1.000 for recall (2/2) and 0–0.658 for false-positive rate (0/2). For benign blocks (0/35), the corresponding interval is 0–0.099. These intervals assume independent observations; the shared lab and within-stream dependence make them illustrative rather than operational guarantees. Full sensitivity results are recorded in results/stage3_cleaning_sensitivity.json.
+
 ## VI. Limitations
 
-Rounds 1 and 2 influenced v2's design; the old threshold-selection and stacking procedures have methodological limitations. Historical benign-source filtering may change the evaluated population. A 20-packet block introduces observation delay and cannot characterize sources that never produce a complete block. The tested network has limited benign diversity, and the independent subset currently contains only standard scans. Results do not establish detection of distributed traffic or attribution of spoofed sources. Additional actual IDS comparisons, broader independent data and uncertainty estimates are required before generalizing to operational networks.
+Rounds 1 and 2 influenced v2's design; the old threshold-selection and stacking procedures have methodological limitations. Historical benign-source filtering may change the evaluated population. A 20-packet block introduces observation delay and cannot characterize sources that never produce a complete block. The tested network has limited benign diversity, and the independent subset currently contains only standard scans. Results do not establish detection of distributed traffic or attribution of spoofed sources. Additional actual IDS comparisons, broader independent data and dependence-aware uncertainty estimates are required before generalizing to operational networks.
 
 ## VII. Conclusion
 
@@ -112,8 +118,8 @@ The preliminary experiments motivate investigation of source-block behavior as a
 
 ## Submission checklist (remove from final paper)
 
-- Pinned training-data evaluation completed in three separate runs; review measured results and investigate cleaning-policy sensitivity.
-- Reconcile historical operating points and benign exclusions.
+- Pinned training-data evaluation completed in three separate runs; review measured results; matched cleaning-policy sensitivity completed.
+- Historical operating points are distinguished; the matched training-only exclusion study is complete.
 - Complete or explicitly disclose missing evaluation variants and named IDS comparisons.
 - Verify references and instructor formatting requirements; generate final figures.
 - Keep packet captures private until a release/privacy review is complete.
