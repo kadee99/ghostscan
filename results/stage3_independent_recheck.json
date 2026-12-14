@@ -1,0 +1,68 @@
+{
+  "protocol": "Independent local rerun from supplied verified training ZIP and labeled capture archive; reconstructed original and augmented feature blocks; fixed archived RF parameters and threshold; no calibration or model selection performed on Round 3.",
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0"
+  },
+  "input_sha256": {
+    "bertoli_lan_attack_dataset.csv": "79b0ad8d23d49c875699dcfe0c0d6eb8f79fea6d8a57726bc49566144595b6a5",
+    "bertoli_lan_bonafide_dataset_20191121.csv.gz": "d165cfff10129bbaf33c2c427ba7c949b2186b6c443b98d468a7774b95d3367f",
+    "bertoli_lan_attack_labels.csv": "fcad2f3bcbca0aa1a22ffff12c1c346c10d026c2f4f32da7228389fd9ebc654c"
+  },
+  "archive_sha256": "add46d71714a635f94a8a740a837cc3382f6c0f009cd7cf816ce85729b42e0f9",
+  "upstream_license_title": "MIT License",
+  "original_blocks": 5404,
+  "augmented_blocks": 6633,
+  "source_groups": 383,
+  "threshold": 0.8,
+  "rf_n_jobs": 4,
+  "prep_s": 7.7956315670001,
+  "train_s": 1.5192563269999937,
+  "archive_validation_and_scoring_s": 0.6412146430000121,
+  "prediction_batch_blocks": 50,
+  "prediction_repetitions": 20,
+  "prediction_batch_median_s": 0.1875606940001262,
+  "prediction_batch_p95_s": 0.30129526389991956,
+  "captures": [
+    {
+      "file": "benign_mixed.pcap",
+      "label": "benign",
+      "packets": 1233,
+      "eligible_tcp": 661,
+      "blocks": 33,
+      "flagged": 0,
+      "first_alert_s": null
+    },
+    {
+      "file": "standard_scan.pcap",
+      "label": "scan",
+      "packets": 211,
+      "eligible_tcp": 106,
+      "blocks": 5,
+      "flagged": 1,
+      "first_alert_s": 0.0011799335479736328
+    },
+    {
+      "file": "benign_filetransfer.pcap",
+      "label": "benign",
+      "packets": 122,
+      "eligible_tcp": 58,
+      "blocks": 2,
+      "flagged": 0,
+      "first_alert_s": null
+    },
+    {
+      "file": "scan_test2.pcap",
+      "label": "scan",
+      "packets": 410,
+      "eligible_tcp": 206,
+      "blocks": 10,
+      "flagged": 1,
+      "first_alert_s": 0.0004849433898925781
+    }
+  ],
+  "exact_archived_match": true,
+  "limitations": "Wall-clock observations from one 4-CPU-quota local environment; not a throughput guarantee. Preparation includes ZIP reads, SHA-256 verification, CSV parsing and feature/augmentation construction. Archive time starts after manifest/label reading and includes per-PCAP digest verification, parsing and inference. Batch timing includes predict_proba overhead only; does not include capture duration. No new live traffic or named IDS executions. The upstream repository license does not by itself establish rights to redistribute third-party datasets."
+}
