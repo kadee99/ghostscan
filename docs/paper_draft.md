@@ -6,7 +6,7 @@ Working conference-paper draft, 14 December 2026. Not submission-ready. Existing
 
 ## Abstract
 
-Packet-header classifiers can report high random-split accuracy without generalizing to unfamiliar scanning tools. Rate-based detection also depends on how quickly observations accumulate. GhostScan investigates a behavior-based alternative that aggregates consecutive TCP packets by source and classifies blocks using destination-port diversity, normalized port entropy, payload fraction and a strict probe-like flag fraction. The Stage 2 study compared four per-packet classifiers, two simplified threshold rules and five block classifiers. Archived development results show that block Random Forest achieved grouped calibration F1 of 0.943 and mean held-out-tool block recall of 0.798, versus 0.080 for the per-packet Random Forest; those estimates remain preliminary because the held-out evaluation reused a globally selected threshold. The archived v2 detector identified 17/17 first-round scan captures and 4/4 slow-scan captures without flagging any of 119 benign blocks. These captures informed the method's development and are not independent validation. A new four-capture laboratory subset has been integrity-verified and contains 50 complete labeled feature blocks. Both historical simplified threshold baselines identified both ordinary scan captures without flagging either benign capture. Trained-model evaluation on the new subset is pending. The study therefore supports a promising development-stage hypothesis, not a claim of universal scan detection.
+Packet-header classifiers can report high random-split accuracy without generalizing to unfamiliar scanning tools. Rate-based detection also depends on how quickly observations accumulate. GhostScan investigates a behavior-based alternative that aggregates consecutive TCP packets by source and classifies blocks using destination-port diversity, normalized port entropy, payload fraction and a strict probe-like flag fraction. The Stage 2 study compared four per-packet classifiers, two simplified threshold rules and five block classifiers. Archived development results show that block Random Forest achieved grouped calibration F1 of 0.943 and mean held-out-tool block recall of 0.798, versus 0.080 for the per-packet Random Forest; those estimates remain preliminary because the held-out evaluation reused a globally selected threshold. The archived v2 detector identified 17/17 first-round scan captures and 4/4 slow-scan captures without flagging any of 119 benign blocks. These captures informed the method's development and are not independent validation. A new four-capture laboratory subset has been integrity-verified and contains 50 complete labeled feature blocks. Both historical simplified threshold baselines identified both ordinary scan captures without flagging either benign capture. A newly trained 300-tree RF, calibrated on development data at threshold 0.80, detected both scan captures and raised no benign alerts. However, the stricter nested evaluation on unfiltered development data yielded pooled block recall of 0.136 and F1 of 0.225, with mean held-out-tool recall of 0.20. The results therefore demonstrate limited capture-level success, not robust generalization.
 
 ## I. Introduction
 
@@ -72,13 +72,25 @@ The archived exp05/exp06 v2 Random Forest at threshold .64 reports 17/17 and 4/4
 |---|---:|---:|
 | Simplified threshold-fast | 2/2 | 0/2 |
 | Simplified threshold-slow | 2/2 | 0/2 |
-| Frozen Stage 3 Random Forest | Pending | Pending |
+| Frozen Stage 3 Random Forest | 2/2 | 0/2 |
 
 The baseline measurements are reproduced by tools/round3_audit.py. The new subset does not discriminate between the two rate rules and does not establish GhostScan's superiority. A four-capture sample is insufficient to support broad performance estimates.
 
-### C. Pending independent results
+### C. Revised model results (measured)
 
-Replace this subsection only after executing the pinned training-data pipeline: report outer-fold precision, recall, F1, FPR and ROC-AUC; held-out-tool recall and FPR per tool; final model threshold; and the independent capture-level and block-level results. Clearly identify incomplete/unscorable streams. Preserve all original metrics for comparison. No value is assumed in advance.
+All three training inputs match the Git blob hashes of upstream revision 1d88fa912bd6ed2e0421bd475853d387834dd101. The revised analysis used 5,404 original blocks from 383 distinct source groups and 6,633 augmented blocks. No source had conflicting labels. No behavioral benign exclusions were applied. The complete combined run exceeded the execution time limit; nested CV, leave-one-tool-out, and final-model scoring were then completed separately with the same model configuration and inputs.
+
+Five-fold outer / four-fold inner grouped evaluation produced pooled TP=251, TN=3428, FP=132, FN=1593; precision 0.6554, recall 0.1361, F1 0.2254, FPR 0.0371. Mean outer-fold ROC-AUC was 0.9070 (unweighted mean). These numbers differ materially from the earlier filtered and differently calibrated development results; this comparison cannot isolate the cause of the difference.
+
+| Held-out tool | Recall | FPR |
+|---|---:|---:|
+| hping | 0.000 | 0.000 |
+| masscan | 1.000 | 0.036 |
+| nmap | 0.000 | 0.000 |
+| unicornscan | 0.000 | 0.015 |
+| zmap | 0.000 | 0.037 |
+
+Mean held-out-tool recall is 0.20. The revised detector does not establish reliable generalization across tools. The final 300-tree model, using threshold 0.80 selected only on development data, classified all four independent captures correctly (TP=2, TN=2, FP=0, FN=0). At block level, it flagged 2 of 15 scan-associated blocks and 0 of 35 benign blocks; scan-associated blocks may also contain ordinary packets, so block labels are capture-derived rather than independently annotated. The four-capture result is not evidence of superiority to either threshold baseline. No model or threshold changes were made based on the Round 3 outcomes. Exact fold results and dataset hashes are stored in results/stage3_verified_model.json.
 
 ## VI. Limitations
 
@@ -86,7 +98,7 @@ Rounds 1 and 2 influenced v2's design; the old threshold-selection and stacking 
 
 ## VII. Conclusion
 
-The preliminary experiments motivate investigation of source-block behavior as a complement to packet-level and rate-based detection. The work has produced a documented feature pipeline, archived comparative results, verified laboratory captures and an improved evaluation protocol. A defensible final comparison requires completing the independent trained-model run and reporting the remaining limitations rather than claiming perfect detection.
+The preliminary experiments motivate investigation of source-block behavior as a complement to packet-level and rate-based detection. The work has produced a documented feature pipeline, archived comparative results, verified laboratory captures and an improved evaluation protocol. The independent trained-model run succeeds on the four ordinary laboratory captures, but stricter validation reveals weak block recall and poor generalization across most held-out tools. The hypothesis of superior generalization is not supported by the revised evaluation. Further independent experiments and real IDS comparisons are required.
 
 ## References (from the supplied proposal; bibliographic verification pending)
 
@@ -100,7 +112,7 @@ The preliminary experiments motivate investigation of source-block behavior as a
 
 ## Submission checklist (remove from final paper)
 
-- Run the pinned training-data pipeline and review outputs.
+- Pinned training-data evaluation completed in three separate runs; review measured results and investigate cleaning-policy sensitivity.
 - Reconcile historical operating points and benign exclusions.
 - Complete or explicitly disclose missing evaluation variants and named IDS comparisons.
 - Verify references and instructor formatting requirements; generate final figures.
