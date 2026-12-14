@@ -1,0 +1,193 @@
+{
+  "protocol": "Matched outer and inner source-disjoint folds. Exclusions affect training fits only, never evaluation or calibration labels. No Round 3 inputs.",
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0"
+  },
+  "input_sha256": {
+    "bertoli_lan_attack_dataset.csv": "79b0ad8d23d49c875699dcfe0c0d6eb8f79fea6d8a57726bc49566144595b6a5",
+    "bertoli_lan_bonafide_dataset_20191121.csv.gz": "d165cfff10129bbaf33c2c427ba7c949b2186b6c443b98d468a7774b95d3367f",
+    "bertoli_lan_attack_labels.csv": "fcad2f3bcbca0aa1a22ffff12c1c346c10d026c2f4f32da7228389fd9ebc654c"
+  },
+  "original_blocks": 5404,
+  "augmented_blocks": 6633,
+  "excluded_sources_with_blocks": 16,
+  "excluded_blocks": 450,
+  "folds": [
+    {
+      "fold": 1,
+      "test_blocks": 1077,
+      "unfiltered": {
+        "threshold": 0.82,
+        "calibration_grid_feasible": true,
+        "roc_auc": 1,
+        "tp": 50,
+        "tn": 717,
+        "fp": 0,
+        "fn": 310,
+        "precision": 1,
+        "recall": 0.1388888888888889,
+        "f1": 0.24390243902439024,
+        "fpr": 0
+      },
+      "filtered_training_only": {
+        "threshold": 1.0000000000000002,
+        "calibration_grid_feasible": false,
+        "roc_auc": 1,
+        "tp": 0,
+        "tn": 717,
+        "fp": 0,
+        "fn": 360,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "fpr": 0
+      }
+    },
+    {
+      "fold": 2,
+      "test_blocks": 1063,
+      "unfiltered": {
+        "threshold": 0.8,
+        "calibration_grid_feasible": true,
+        "roc_auc": 0.9158275795934023,
+        "tp": 50,
+        "tn": 684,
+        "fp": 27,
+        "fn": 302,
+        "precision": 0.6493506493506493,
+        "recall": 0.14204545454545456,
+        "f1": 0.2331002331002331,
+        "fpr": 0.0379746835443038
+      },
+      "filtered_training_only": {
+        "threshold": 1.0000000000000002,
+        "calibration_grid_feasible": false,
+        "roc_auc": 0.9432497442782253,
+        "tp": 0,
+        "tn": 711,
+        "fp": 0,
+        "fn": 352,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "fpr": 0
+      }
+    },
+    {
+      "fold": 3,
+      "test_blocks": 1081,
+      "unfiltered": {
+        "threshold": 0.85,
+        "calibration_grid_feasible": true,
+        "roc_auc": 0.9212015813281635,
+        "tp": 100,
+        "tn": 669,
+        "fp": 42,
+        "fn": 270,
+        "precision": 0.704225352112676,
+        "recall": 0.2702702702702703,
+        "f1": 0.390625,
+        "fpr": 0.05907172995780591
+      },
+      "filtered_training_only": {
+        "threshold": 1.0000000000000002,
+        "calibration_grid_feasible": false,
+        "roc_auc": 0.9575797316303645,
+        "tp": 0,
+        "tn": 711,
+        "fp": 0,
+        "fn": 370,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "fpr": 0
+      }
+    },
+    {
+      "fold": 4,
+      "test_blocks": 1073,
+      "unfiltered": {
+        "threshold": 0.88,
+        "calibration_grid_feasible": true,
+        "roc_auc": 0.7926020467631769,
+        "tp": 1,
+        "tn": 687,
+        "fp": 24,
+        "fn": 361,
+        "precision": 0.04,
+        "recall": 0.0027624309392265192,
+        "f1": 0.00516795865633075,
+        "fpr": 0.03375527426160337
+      },
+      "filtered_training_only": {
+        "threshold": 1.0000000000000002,
+        "calibration_grid_feasible": false,
+        "roc_auc": 0.7787083012798097,
+        "tp": 0,
+        "tn": 711,
+        "fp": 0,
+        "fn": 362,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "fpr": 0
+      }
+    },
+    {
+      "fold": 5,
+      "test_blocks": 1110,
+      "unfiltered": {
+        "threshold": 0.85,
+        "calibration_grid_feasible": true,
+        "roc_auc": 0.9053767605633802,
+        "tp": 50,
+        "tn": 671,
+        "fp": 39,
+        "fn": 350,
+        "precision": 0.5617977528089888,
+        "recall": 0.125,
+        "f1": 0.20449897750511248,
+        "fpr": 0.054929577464788736
+      },
+      "filtered_training_only": {
+        "threshold": 1.0000000000000002,
+        "calibration_grid_feasible": false,
+        "roc_auc": 0.891580985915493,
+        "tp": 0,
+        "tn": 710,
+        "fp": 0,
+        "fn": 400,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "fpr": 0
+      }
+    }
+  ],
+  "execution_status": "complete: all five paired folds; resumed from verified two-fold checkpoint; fourth-pair checkpoint preserved before final pair rerun",
+  "unfiltered": {
+    "tp": 251,
+    "tn": 3428,
+    "fp": 132,
+    "fn": 1593,
+    "precision": 0.6553524804177546,
+    "recall": 0.136117136659436,
+    "f1": 0.22541535698248766,
+    "fpr": 0.03707865168539326,
+    "mean_roc_auc": 0.9070015936496247
+  },
+  "filtered_training_only": {
+    "tp": 0,
+    "tn": 3560,
+    "fp": 0,
+    "fn": 1844,
+    "precision": 0,
+    "recall": 0,
+    "f1": 0,
+    "fpr": 0,
+    "mean_roc_auc": 0.9142237526207785
+  }
+}
