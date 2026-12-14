@@ -1,0 +1,219 @@
+{
+  "upstream_reference": "1d88fa912bd6ed2e0421bd475853d387834dd101",
+  "input_sha256": {
+    "bertoli_lan_attack_dataset.csv": "79b0ad8d23d49c875699dcfe0c0d6eb8f79fea6d8a57726bc49566144595b6a5",
+    "bertoli_lan_bonafide_dataset_20191121.csv.gz": "d165cfff10129bbaf33c2c427ba7c949b2186b6c443b98d468a7774b95d3367f",
+    "bertoli_lan_attack_labels.csv": "fcad2f3bcbca0aa1a22ffff12c1c346c10d026c2f4f32da7228389fd9ebc654c"
+  },
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0"
+  },
+  "cleaning": "no behavioral benign exclusions",
+  "original_blocks": 5404,
+  "augmented_blocks": 6633,
+  "threshold": 0.8,
+  "calibration_grid_feasible": true,
+  "calibration_folds": 4,
+  "rf_parameters": {
+    "n_estimators": 300,
+    "max_depth": 8,
+    "class_weight": "balanced",
+    "random_state": 42,
+    "n_jobs": -1
+  },
+  "execution": "Completed separately in three runs using the same pinned inputs after combined execution timed out.",
+  "nested_grouped_cv": [
+    {
+      "threshold": 0.82,
+      "calibration_grid_feasible": true,
+      "roc_auc": 1,
+      "tp": 50,
+      "tn": 717,
+      "fp": 0,
+      "fn": 310,
+      "precision": 1,
+      "recall": 0.1388888888888889,
+      "f1": 0.24390243902439024,
+      "fpr": 0
+    },
+    {
+      "threshold": 0.8,
+      "calibration_grid_feasible": true,
+      "roc_auc": 0.9158275795934023,
+      "tp": 50,
+      "tn": 684,
+      "fp": 27,
+      "fn": 302,
+      "precision": 0.6493506493506493,
+      "recall": 0.14204545454545456,
+      "f1": 0.2331002331002331,
+      "fpr": 0.0379746835443038
+    },
+    {
+      "threshold": 0.85,
+      "calibration_grid_feasible": true,
+      "roc_auc": 0.9212015813281635,
+      "tp": 100,
+      "tn": 669,
+      "fp": 42,
+      "fn": 270,
+      "precision": 0.704225352112676,
+      "recall": 0.2702702702702703,
+      "f1": 0.390625,
+      "fpr": 0.05907172995780591
+    },
+    {
+      "threshold": 0.88,
+      "calibration_grid_feasible": true,
+      "roc_auc": 0.7926020467631769,
+      "tp": 1,
+      "tn": 687,
+      "fp": 24,
+      "fn": 361,
+      "precision": 0.04,
+      "recall": 0.0027624309392265192,
+      "f1": 0.00516795865633075,
+      "fpr": 0.03375527426160337
+    },
+    {
+      "threshold": 0.85,
+      "calibration_grid_feasible": true,
+      "roc_auc": 0.9053767605633802,
+      "tp": 50,
+      "tn": 671,
+      "fp": 39,
+      "fn": 350,
+      "precision": 0.5617977528089888,
+      "recall": 0.125,
+      "f1": 0.20449897750511248,
+      "fpr": 0.054929577464788736
+    }
+  ],
+  "held_out_tool": {
+    "hping": {
+      "threshold": 0.95,
+      "calibration_grid_feasible": true,
+      "roc_auc": 0.9216294691224268,
+      "tp": 0,
+      "tn": 923,
+      "fp": 0,
+      "fn": 250,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "fpr": 0
+    },
+    "masscan": {
+      "threshold": 0.86,
+      "calibration_grid_feasible": true,
+      "roc_auc": 0.9847453954496208,
+      "tp": 50,
+      "tn": 890,
+      "fp": 33,
+      "fn": 0,
+      "precision": 0.6024096385542169,
+      "recall": 1,
+      "f1": 0.7518796992481203,
+      "fpr": 0.035752979414951244
+    },
+    "nmap": {
+      "threshold": 0.95,
+      "calibration_grid_feasible": true,
+      "roc_auc": 0.8839927273632957,
+      "tp": 0,
+      "tn": 923,
+      "fp": 0,
+      "fn": 1131,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "fpr": 0
+    },
+    "unicornscan": {
+      "threshold": 0.92,
+      "calibration_grid_feasible": true,
+      "roc_auc": 0.9152768903581472,
+      "tp": 0,
+      "tn": 909,
+      "fp": 14,
+      "fn": 351,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "fpr": 0.015167930660888408
+    },
+    "zmap": {
+      "threshold": 0.85,
+      "calibration_grid_feasible": true,
+      "roc_auc": 0.3624401495823577,
+      "tp": 0,
+      "tn": 889,
+      "fp": 34,
+      "fn": 62,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "fpr": 0.03683640303358613
+    }
+  },
+  "round3": {
+    "captures": [
+      {
+        "file": "benign_mixed.pcap",
+        "label": "benign",
+        "blocks": 33,
+        "flagged": 0,
+        "scorable": true,
+        "alert": false,
+        "first_alert_s": null
+      },
+      {
+        "file": "standard_scan.pcap",
+        "label": "scan",
+        "blocks": 5,
+        "flagged": 1,
+        "scorable": true,
+        "alert": true,
+        "first_alert_s": 0.0011799335479736328
+      },
+      {
+        "file": "benign_filetransfer.pcap",
+        "label": "benign",
+        "blocks": 2,
+        "flagged": 0,
+        "scorable": true,
+        "alert": false,
+        "first_alert_s": null
+      },
+      {
+        "file": "scan_test2.pcap",
+        "label": "scan",
+        "blocks": 10,
+        "flagged": 1,
+        "scorable": true,
+        "alert": true,
+        "first_alert_s": 0.0004849433898925781
+      }
+    ],
+    "capture_metrics": {
+      "tp": 2,
+      "tn": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "fpr": 0
+    },
+    "unscorable": 0,
+    "inventory": {
+      "packets": 1976,
+      "eligible_tcp": 1031,
+      "complete_blocks": 50,
+      "tail_packets": 31
+    }
+  }
+}
