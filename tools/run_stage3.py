@@ -31,7 +31,7 @@ def load_packets(path):
                         dtype={'tcp.flags': str}).rename(columns=COLS)
     frame = frame.dropna(subset=['t', 'src', 'port', 'flags']).copy()
     frame['length'] = frame.length.fillna(0)
-    frame['flags'] = frame.flags.map(lambda x: int(x, 16))
+    frame['flags'] = frame['flags'].map(lambda x: int(x, 16))
     return frame.sort_values('t', kind='stable')
 
 
