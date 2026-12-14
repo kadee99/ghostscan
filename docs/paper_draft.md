@@ -98,6 +98,12 @@ A matched five-outer/four-inner-fold study kept the unfiltered calibration and t
 
 For the independent four-capture subset, two-sided 95% Wilson intervals are 0.342–1.000 for recall (2/2) and 0–0.658 for false-positive rate (0/2). For benign blocks (0/35), the corresponding interval is 0–0.099. These intervals assume independent observations; the shared lab and within-stream dependence make them illustrative rather than operational guarantees. Full sensitivity results are recorded in results/stage3_cleaning_sensitivity.json.
 
+### E. Reproducibility and processing cost
+
+A separate local rerun used the resupplied training ZIP, verified all three data-file digests, reconstructed 5,404 original and 6,633 augmented blocks from 383 source groups, and retrained the frozen 300-tree RF with the archived threshold of 0.80. The new run exactly reproduced the flagged-block counts and first-alert timestamps for all four Round 3 captures. No new capture was generated and no independent test data were used to select the threshold.
+
+With Python 3.13.5, NumPy 2.3.5, pandas 2.2.3 and scikit-learn 1.8.0, using four RF worker threads in a CPU-limited local environment, ZIP verification, preparation and feature construction took 7.80 s; model fitting took 1.52 s. Per-capture digest verification, parsing and scoring took 0.64 s across the four recordings, excluding manifest/label reading. Twenty repeated probability predictions for the 50-block batch had median duration 0.188 s and empirical 95th percentile 0.301 s. These are illustrative processing measurements from one environment, not network alert delay, production throughput or deployment guarantees. See results/stage3_independent_recheck.json.
+
 ## VI. Limitations
 
 Rounds 1 and 2 influenced v2's design; the old threshold-selection and stacking procedures have methodological limitations. Historical benign-source filtering may change the evaluated population. A 20-packet block introduces observation delay and cannot characterize sources that never produce a complete block. The tested network has limited benign diversity, and the independent subset currently contains only standard scans. Results do not establish detection of distributed traffic or attribution of spoofed sources. Additional actual IDS comparisons, broader independent data and dependence-aware uncertainty estimates are required before generalizing to operational networks.
