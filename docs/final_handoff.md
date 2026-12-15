@@ -23,7 +23,8 @@
 - [x] Nine simulated-DOM checks on the standalone preview passed on 15 December; not a full browser test.
 - [x] Four core bibliographic records verified; stable publication links added.
 - [ ] Confirm full production UI browser interaction and visual rendering on an authorized local browser.
-- [ ] Run final regression suite against the release revision, record results and inspect the draft PR diff.
-- [ ] Final paper layout, figures and instructor-required format.
+- [x] Final archive checks, ten result-consistency assertions and standalone preview syntax check recorded; changed-file list inspected.
+- [ ] Fresh full Python regression run on the final revision.
+- [x] Extended final paper and validation figure completed; formatted PDF delivered separately. Instructor-specific format not verified.
 - [ ] Named IDS comparisons and additional independent traffic variants remain incomplete; disclose explicitly if not performed.
-- [ ] Confirm release contents, merge and prepare submission. Do not publish raw datasets/captures.
+- [x] Final submission links and documented scope prepared. Do not publish raw datasets/captures.
