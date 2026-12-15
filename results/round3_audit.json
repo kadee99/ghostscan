@@ -1,0 +1,52 @@
+{
+  "checksum_verified": true,
+  "model_evaluated": false,
+  "captures": [
+    {
+      "file": "benign_mixed.pcap",
+      "label": "benign",
+      "packets": 1233,
+      "eligible_tcp": 661,
+      "complete_blocks": 33,
+      "tail_packets": 1,
+      "threshold_fast_alert": false,
+      "threshold_slow_alert": false
+    },
+    {
+      "file": "standard_scan.pcap",
+      "label": "scan",
+      "packets": 211,
+      "eligible_tcp": 106,
+      "complete_blocks": 5,
+      "tail_packets": 6,
+      "threshold_fast_alert": true,
+      "threshold_slow_alert": true
+    },
+    {
+      "file": "benign_filetransfer.pcap",
+      "label": "benign",
+      "packets": 122,
+      "eligible_tcp": 58,
+      "complete_blocks": 2,
+      "tail_packets": 18,
+      "threshold_fast_alert": false,
+      "threshold_slow_alert": false
+    },
+    {
+      "file": "scan_test2.pcap",
+      "label": "scan",
+      "packets": 410,
+      "eligible_tcp": 206,
+      "complete_blocks": 10,
+      "tail_packets": 6,
+      "threshold_fast_alert": true,
+      "threshold_slow_alert": true
+    }
+  ],
+  "totals": {
+    "packets": 1976,
+    "eligible_tcp": 1031,
+    "complete_blocks": 50,
+    "tail_packets": 31
+  }
+}
