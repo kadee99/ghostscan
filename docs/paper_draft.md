@@ -116,20 +116,20 @@ Rounds 1 and 2 influenced v2's design; the old threshold-selection and stacking 
 
 The preliminary experiments motivate investigation of source-block behavior as a complement to packet-level and rate-based detection. The work has produced a documented feature pipeline, archived comparative results, verified laboratory captures and an improved evaluation protocol. The independent trained-model run succeeds on the four ordinary laboratory captures, but stricter validation reveals weak block recall and poor generalization across most held-out tools. The hypothesis of superior generalization is not supported by the revised evaluation. Further independent experiments and real IDS comparisons are required.
 
-## References (from the supplied proposal; bibliographic verification pending)
+## References
 
-[1] J. M. Pittman, “Reproducing random forest efficacy in detecting port scanning,” arXiv:2302.09317, 2023.
+[1] J. M. Pittman, “Reproducing random forest efficacy in detecting port scanning,” arXiv:2302.09317, 2023. https://arxiv.org/abs/2302.09317
 
-[2] G. D. C. Bertoli et al., “An end-to-end framework for machine learning-based network intrusion detection system,” IEEE Access, vol. 9, pp. 106790–106805, 2021.
+[2] G. D. C. Bertoli et al., “An end-to-end framework for machine learning-based network intrusion detection system,” IEEE Access, vol. 9, pp. 106790–106805, 2021. https://doi.org/10.1109/ACCESS.2021.3101188
 
-[3] I. Belalis, G. Spathoulas and I. Anagnostopoulos, “Evading detection during network reconnaissance,” Proc. ICISSP, 2023, pp. 528–534.
+[3] I. Belalis, G. Spathoulas and I. Anagnostopoulos, “Evading detection during network reconnaissance,” Proc. ICISSP, 2023, pp. 528–534. https://doi.org/10.5220/0011685900003405
 
-[4] H. Wu et al., “PD-CPS: A practical scheme for detecting covert port scans in high-speed networks,” Computer Networks, vol. 231, art. 109825, 2023.
+[4] H. Wu et al., “PD-CPS: A practical scheme for detecting covert port scans in high-speed networks,” Computer Networks, vol. 231, art. 109825, 2023. https://www.sciencedirect.com/science/article/pii/S1389128623002700
 
 ## Submission checklist (remove from final paper)
 
 - Pinned training-data evaluation completed in three separate runs; review measured results; matched cleaning-policy sensitivity completed.
 - Historical operating points are distinguished; the matched training-only exclusion study is complete.
 - Complete or explicitly disclose missing evaluation variants and named IDS comparisons.
-- Verify references and instructor formatting requirements; generate final figures.
+- Bibliographic details verified against arXiv, publisher/index records; confirm instructor formatting requirements and generate final figures.
 - Keep packet captures private until a release/privacy review is complete.
