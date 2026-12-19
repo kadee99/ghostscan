@@ -1,6 +1,6 @@
 # Round 3 — initial capture validation (2026-12-14)
 
-Actual PCAP archive received and inspected offline. All four SHA-256 digests in the supplied checksum manifest matched. All four label rows matched existing capture names. Captures were made in the isolated VirtualBox lab. The raw archive is retained separately, not committed here.
+The Round 3 archive was inspected offline. All four SHA-256 digests in the supplied checksum manifest matched. All four label rows matched existing capture names. Captures were made in the isolated VirtualBox lab. The raw archive is retained separately, not committed here.
 
 | Capture | Label | All packets | Labeled source-to-target TCP packets | Complete 20-packet blocks | Tail packets |
 |---|---|---:|---:|---:|---:|
@@ -18,10 +18,8 @@ Offline extraction of the four archived v2 behavioral features succeeded on all 
 
 Reimplemented the archived exp02_main.py sliding-window rule offline, unchanged window/count settings, using sorted labeled TCP streams and original timestamps. Both existing threshold rules flagged both standard scan captures and neither benign capture (run-level TP=2, TN=2, FP=0, FN=0 for each). This is not an execution of Snort, Suricata, Zeek, PSAD or TRW.
 
-## Remaining gates
+## Scope
 
-- Freeze the exact trained model, data revision, environment, and operating point before scoring these test captures; no trained-model predictions are claimed here.
-- Treat these four files as a small new evaluation subset, not full completion of the proposed independent Round 3. Slow, decoy, distributed and other proposed variations have not been collected in this archive.
-- Evaluate the remaining named IDS baselines, report limitations and uncertainty, and preserve raw evidence and checksums privately. Two positive and two negative captures from the same lab cannot establish broad generalization.
+The [final evaluation](GhostScan_Final_Report.md) reports the frozen model's predictions separately. These four recordings cover two ordinary scans and two benign sessions in one lab. Independent slow, decoy and distributed scans and named IDS comparisons remain outside this evaluation.
 
-Independent rerun: `python tools/round3_audit.py /path/to/ghostscan_round3.tar.gz`. The total eligible TCP count has been corrected from 931 to 1031; the per-capture counts and 50 complete blocks are unchanged.
+To verify an authorized local archive, run `python tools/round3_audit.py /path/to/ghostscan_round3.tar.gz` from the repository root.

@@ -1,6 +1,6 @@
 # Input restoration and cleaning-policy inventory
 
-Date: 2026-12-14. The author resupplied the original upstream ZIP and Round 3 archive. The files were read directly in the local execution environment; neither raw archive is committed or published.
+The upstream training files and Round 3 archive were verified offline on 14 December 2026. The release contains aggregate measurements and checksums.
 
 ## Verified inputs
 
@@ -29,8 +29,4 @@ Using the original Stage 2 benign-source exclusion rule from exp05_fixes.py on t
 
 The exclusion inventory reproduces the Stage 2 report's 16 sources and 450 blocks. These are source groups labeled benign by the upstream dataset; matching the rule does not independently prove malicious activity. No source identifiers or packet data are included in this report.
 
-This quantifies the population change, but does not establish the effect of cleaning on model performance. To isolate that effect, use the same outer source-disjoint evaluation partitions and unchanged evaluation population, varying only whether the historical exclusions are applied within training partitions; retain the unfiltered evaluation as the primary result. Report both configurations without selecting a winner using Round 3.
-
-## Status
-
-The input availability blocker is resolved for this execution session. The existing measured Stage 3 model results remain unchanged. No new training or full cleaning-sensitivity model evaluation is claimed in this entry. Additional independent capture types and actual named IDS comparisons are still outstanding.
+The [matched sensitivity study](stage3_cleaning_sensitivity.md) tests how these exclusions affect calibration and held-out results.

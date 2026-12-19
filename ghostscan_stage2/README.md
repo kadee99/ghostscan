@@ -1,17 +1,13 @@
-# GhostScan - EE353 project work (Stage 2)
-Lab: Kali (attacker, 192.168.56.10/.11) -> Ubuntu victim (192.168.56.104, apache2 + vsftpd + ssh), host-only network.
-Base paper: Pittman 2023, arXiv:2302.09317 (clone github.com/jasonmpittman/rf-port-scans into ./base).
-Data: lab_pcaps/ (round 1: 17 scans + benign), lab_pcaps_round2/ (4 REAL slow scans, 20 s/probe, + mixed benign).
+# Stage 2 experiments
 
-Run order (project root; base/ cloned; pcaps unzipped to lab/ghostscan_data/ and lab2/ghostscan_data2/):
-1. python3 code/parse_lab.py ; python3 code/parse_lab2.py   # pcaps -> packet tables
-2. python3 code/exp01_reproduce_and_stress.py               # reproduce base RF + leave-one-tool-out
-3. python3 code/exp02_main.py, exp03_feature_study.py       # first baselines / feature study (GhostScan v1)
-4. python3 code/ghostscan_final.py                          # v1 pipeline + CV-chosen threshold
-5. python3 code/exp04_real_slow.py                          # v1 and baselines on REAL slow scans
-6. python3 code/exp05_fixes.py                              # fixes A (strict probes) and B (retransmission augmentation)
-7. python3 code/exp06_final_v2.py                           # GhostScan v2 final results + figures
-8. python3 code/exp07a_perpacket_ml.py ; exp07a2_perpacket_seeds.py     # existing per-packet ML (RF, DT, GB, SVM) + stability over 5 training samples
-9. python3 code/exp07b_block_ml.py   (ONLY=SVM python3 ... for SVM alone)  # classifier comparison on GhostScan features incl. stacking
-Needs: python3, pandas, numpy, scikit-learn, scapy, matplotlib.
-Negative result: retransmission-dedup blocks collapsed the benign class (results/negative_result_dedup.txt).
+This directory contains the historical experiment scripts, [aggregate results](results/) and [figures](figures/). The [Stage 3 analysis](../docs/GhostScan_Final_Report.md) explains how the evaluation changed. The main viewer uses the Stage 3 results and can run independently of this directory.
+
+## Reproducing earlier experiments
+
+Use a separate working copy of this directory. The historical scripts use relative paths and write into `results/` and `figures/`. They require Python, pandas, NumPy, scikit-learn, Scapy and Matplotlib.
+
+- Place the [upstream dataset](../docs/stage3_reproduce.md) under `base/data/`.
+- For authorized reproduction, place the Round 1 recordings under `lab/ghostscan_data/` and Round 2 recordings under `lab2/ghostscan_data2/`. These inputs are excluded from the source package.
+- From this directory, run `python code/parse_lab.py` and `python code/parse_lab2.py` to build the local packet tables.
+
+The numbered scripts in [code](code/) cover baseline reproduction, feature selection, slow-scan evaluation, retraining and classifier comparisons. The [negative result](results/negative_result_dedup.txt) documents the effect of retransmission deduplication. The [earlier figures](figures/earlier/) preserve two alternate versions of the original plots.
