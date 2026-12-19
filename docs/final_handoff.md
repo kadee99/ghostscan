@@ -1,5 +1,9 @@
 # Final handoff and demo checklist
 
+## Submission files
+
+The [final Word report](GhostScan_Stage3_Final_Report.docx) is included alongside the public source code. The raw captures and derived packet tables are excluded; authorized experiment reproduction requires the separately retained private lab-data backup and pinned upstream training inputs.
+
 ## Launch from repository root
 
 1. Use Python 3.13. Run `python gui/serve.py` and open http://127.0.0.1:8765 for archived viewing.
