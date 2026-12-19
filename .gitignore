@@ -1,0 +1,17 @@
+# Private packet-capture and training artifacts
+*.pcap
+*.pcapng
+*.pkl
+*.pickle
+/lab/
+/lab2/
+/base/
+/ghostscan_stage2/lab/
+/ghostscan_stage2/lab2/
+/ghostscan_stage2/base/
+
+# Python local files
+__pycache__/
+*.py[cod]
+.venv/
+.env
