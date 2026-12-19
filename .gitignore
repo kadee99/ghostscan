@@ -15,3 +15,16 @@ __pycache__/
 *.py[cod]
 .venv/
 .env
+
+# Local data archives and exports
+*.cap
+*.pcap.gz
+*.pcapng.gz
+*.tar.gz
+*.tgz
+*.zip
+bertoli_lan_*.csv
+bertoli_lan_*.csv.gz
+ghostscan-evaluation*.json
+.env.*
+!.env.example

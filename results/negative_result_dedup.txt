@@ -1,1 +1,0 @@
-negative result: retransmission-dedup blocks collapse benign class (3560->543 blocks), grouped-CV recall 3%; discarded

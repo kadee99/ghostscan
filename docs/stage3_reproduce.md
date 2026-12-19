@@ -7,7 +7,7 @@ Required files in its data directory:
 - bertoli_lan_bonafide_dataset_20191121.csv.gz
 - bertoli_lan_attack_labels.csv
 
-The author subsequently supplied the pinned upstream ZIP, and all three required files were verified against their upstream Git blob hashes. They are not included in this repository. Before training, obtain the exact revision and inspect its license and dataset provenance.
+The original evaluation used the pinned upstream ZIP. The [input inventory](stage3_input_restoration.md) lists the verified digests for all three files. Keep the inputs outside the working tree. Before training, obtain the exact revision and inspect its license and dataset provenance.
 
 From the GhostScan repository root, with Python 3.13.5 and the previously tested NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0 environment:
 
@@ -19,13 +19,15 @@ The pipeline hashes its training inputs; builds the original and augmented devel
 
 This runner is a revised analysis, not an exact historical reproduction. It preserves all benign training sources by default, uses the updated group-aware calibration, and leaves the original experiments untouched. If the dataset includes conflicting source labels or insufficient groups for the requested folds, execution fails explicitly rather than silently weakening validation.
 
-Test command:
+## Tests
+
+Install the dependencies with `python -m pip install -r gui/requirements.txt`. Run `python -m unittest discover -s tools -v` for the public tests. Three integration tests require a private Round 3 archive. To run all tests on Linux or macOS, use the following command.
 ```sh
 GS_TEST_ARCHIVE=/path/to/ghostscan_round3.tar.gz python -m unittest discover -s tools -p 'test_*.py' -v
 ```
 
-Local result on 14 December 2026: 15 tests passed, including the uploaded archive, integrity checks, group isolation tests and the archive scoring interface using a fixture classifier. The actual upstream training, nested validation, held-out tool evaluation and independent capture scoring were subsequently completed in separate runs; see results/stage3_verified_model.json. The combined run exceeded the execution time limit. The fixture classifier's scores are not empirical model performance. The paper draft is at docs/paper_draft.md. The final report must retain the pending results and limitations until measurements are available.
+On Windows PowerShell, set `$env:GS_TEST_ARCHIVE` to the full path of the authorized archive before running the same unittest discovery command.
 
-## GUI
+The archive integration test uses a fixture classifier. Its predictions test the scoring interface. For measured model performance, see the [recorded evaluation](../results/stage3_verified_model.json). The original combined run exceeded its time limit, so nested validation, tool holdout and final scoring were completed separately with the same configuration.
 
-See [GUI setup](../gui/README.md). Both the archived viewer and verified-input retraining/scoring modes were exercised through the local HTTP API. Full browser interaction testing remains pending.
+See [GUI setup](../gui/README.md) for interactive use and [release verification](release_verification.md) for the scope of the checks.
